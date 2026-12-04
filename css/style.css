@@ -212,6 +212,12 @@ body {
   font-size: 0.9rem;
 }
 
+.footer-links { margin-top: 8px; }
+
+.footer-links a { color: var(--accent); text-decoration: none; }
+
+.footer-links a:hover { text-decoration: underline; }
+
 /* Article page */
 .article { padding: 48px 0 64px; }
 

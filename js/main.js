@@ -64,9 +64,38 @@
         return;
       }
 
-      // Simulate submission; connect to your email service provider here.
-      showStatus("✅ Thank you! Your first email is on the way.", "success");
-      form.reset();
+      var cfg = window.SITE_CONFIG && window.SITE_CONFIG.newsletter;
+      var provider = cfg && cfg.provider;
+      var endpoint = cfg && cfg.endpoint;
+
+      if (!provider || provider === "none" || !endpoint) {
+        // No backend configured — never claim a false success.
+        showStatus(
+          "Newsletter signup is not connected yet. Please check back soon.",
+          "error"
+        );
+        return;
+      }
+
+      // POST to the configured provider.
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: email, _subject: "BizAutomate newsletter signup" })
+      })
+        .then(function (res) {
+          if (!res.ok) {
+            throw new Error("Bad response " + res.status);
+          }
+          return res.json();
+        })
+        .then(function () {
+          showStatus("✅ Thank you! Please check your inbox to confirm.", "success");
+          form.reset();
+        })
+        .catch(function () {
+          showStatus("Something went wrong. Please try again.", "error");
+        });
     });
   }
 

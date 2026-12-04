@@ -1,0 +1,3 @@
+Contact: https://github.com/aloksystems/bizautomate/issues
+Preferred-Languages: en
+Canonical: https://aloksystems.github.io/bizautomate/.well-known/security.txt
