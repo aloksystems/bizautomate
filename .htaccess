@@ -8,7 +8,7 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' https://afders.org https://bicea.org 'sha256-YtISW4VQJzFH6uy0tdGEGjuR2j9csrvNu8cGL2djSU4=' 'sha256-in5q2jmhWi5gCUPF90OqnLbRjjeqT04F28Gq2G7F9Ck=' 'sha256-uCHS2YCMVKt3S2YIUl+EfBk7O2az6vw1ShuFrFNfbps=' 'sha256-S7oM3oouH93Qv2ZdqYFGE24Bz7cP+HBuOwRrXTFj8fU=' 'sha256-OtGoQ2ZN6vNfgaolwuyZGHvzhnvtgiUsDGJfViSGopE=' 'sha256-ZPNkkkmh5MVKogNBlZmKL2NsIiiFzbstOPN9jEVPwjs='; connect-src 'self' https:; frame-src 'self' https:; font-src 'self' data: https:; base-uri 'self'; form-action 'self' https:; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' https://afders.org https://bicea.org; connect-src 'self' https:; frame-src 'self' https:; font-src 'self' data: https:; base-uri 'self'; form-action 'self' https:; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
 # Serve security.txt / well-known if present

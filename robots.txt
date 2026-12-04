@@ -1,11 +1,12 @@
-# BizAutomate robots.txt
+﻿# BizAutomate robots.txt
 # Allow all crawlers to index the site.
 
 User-agent: *
 Allow: /
 
-# Never crawl internal / assets-only files
+# Never crawl internal / asset-only files
 Disallow: /js/
 Disallow: /css/
+Disallow: /assets/
 
-Sitemap: https://aloksystems.github.io/bizautomate/sitemap.xml
+Sitemap: https://staticfile-25f15.wasmer.app/sitemap.xml

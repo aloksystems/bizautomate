@@ -7,10 +7,11 @@ $failures = [System.Collections.Generic.List[string]]::new()
 
 # 1. Required files
 $required = @(
-  "index.html", "about.html", "privacy.html", "404.html",
+  "index.html", "about.html", "privacy.html", "terms.html", "404.html",
   "robots.txt", "sitemap.xml", "security.txt",
   ".htaccess", "_headers",
-  "css/style.css", "js/main.js", "js/config.js", "js/ads.js", "assets/favicon.svg"
+  "css/style.css", "js/main.js", "js/config.js", "js/ads.js",
+  "js/consent.js", "js/analytics.js", "assets/favicon.svg", "assets/og-image.png"
 )
 foreach ($f in $required) {
   if (-not (Test-Path (Join-Path $root $f))) {

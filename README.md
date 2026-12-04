@@ -9,10 +9,12 @@ Live: **https://aloksystems.github.io/bizautomate/**
 - **Static HTML/CSS/JS** — fast, no build step, no frameworks.
 - **Mobile-first** — loads quickly on the low-cost Android devices most Indian SMB owners use.
 - **5 real guides** with pricing verified from official vendor pages (ChatGPT, MailerLite, Brevo, Calendly, Chatwoot, Zoho Invoice).
-- **SEO-ready** — semantic HTML, canonical URLs, Open Graph, Twitter cards, structured data, `sitemap.xml`, `robots.txt`.
+- **SEO-ready** — unique titles, meta descriptions, canonical URLs, Open Graph image, Twitter cards, Organization + Breadcrumb structured data, `sitemap.xml`, `robots.txt`.
+- **Consent-first privacy** — a consent banner gates all third-party advertising and analytics scripts until the user accepts; a "Cookie preferences" link lets users change choices anytime.
 - **Security hardened** — security headers for Apache (`.htaccess`) and Netlify (`_headers`), `security.txt`, a 404 page, honest client-side newsletter validation (never fakes success).
-- **Privacy** — dedicated privacy policy covering third-party ad tracking technologies.
-- **Advertising** — Adsterra Popunder and Social Bar on the homepage and article pages; native and display placements are clearly labeled; Smartlink is a labeled sponsored link.
+- **Privacy & legal** — dedicated Privacy Policy and Terms of Service with a Grievance Officer and data-breach protocol (DPDP/GDPR aligned).
+- **Advertising** — Adsterra Popunder and Social Bar on the homepage and article pages; native and display placements are clearly labeled and only load after advertising consent; Smartlink is a labeled sponsored link.
+- **Analytics-ready** — GA4 and Microsoft Clarity loaders (consent-gated) ready in `js/config.js`.
 
 ## Project structure
 
@@ -21,19 +23,24 @@ Live: **https://aloksystems.github.io/bizautomate/**
 ├── index.html              # Homepage
 ├── about.html              # About page
 ├── privacy.html            # Privacy policy
+├── terms.html              # Terms of Service + grievance officer
 ├── 404.html                # Custom 404
 ├── robots.txt
 ├── sitemap.xml
 ├── security.txt
+├── .gitignore              # Excludes auto-clicker/ and local junk
 ├── .htaccess               # Apache security headers
 ├── _headers                # Netlify security headers
 ├── assets/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── og-image.png        # Open Graph share image
 ├── css/
 │   └── style.css
 ├── js/
 │   ├── config.js           # Site config (base URL, newsletter, analytics)
-│   ├── ads.js              # Loads Adsterra Popunder and Social Bar scripts
+│   ├── consent.js          # Consent banner + gating manager
+│   ├── analytics.js        # GA4/Clarity loader (consent-gated)
+│   ├── ads.js              # Consent-gated Adsterra loader (all units)
 │   └── main.js             # Post list render + newsletter handling
 └── posts/
     ├── ai-tools-2026.html
@@ -83,7 +90,8 @@ Edit `js/config.js`:
 | `baseUrl` | Canonical URL used in `<link rel="canonical">` and the sitemap. Update if you use a custom domain. |
 | `newsletter.provider` | `formspree`, `mailerlite`, or `none`. |
 | `newsletter.endpoint` | The form POST endpoint (e.g. Formspree form ID). |
-| `analytics.ga4Id` | Your Google Analytics 4 Measurement ID to enable GA. |
+| `analytics.ga4Id` | Your Google Analytics 4 Measurement ID to enable GA (consent-gated). |
+| `analytics.clarityId` | Your Microsoft Clarity project ID (consent-gated). |
 
 > The newsletter form never reports a false success. Until you set a real endpoint, it validates the email and shows a clear "not connected" message.
 
@@ -91,7 +99,7 @@ Edit `js/config.js`:
 
 Adsterra ad units are placed on the homepage and selected guides. Popunder and Social Bar scripts load on the homepage and article pages. Ads are marked as advertising or sponsored links; third-party ad providers may use cookies or similar technologies (see `privacy.html`).
 
-The site uses a restrictive Content Security Policy on hosts that support `_headers` or `.htaccess`. Inline banner configuration scripts are allowlisted by their SHA-256 hashes, while the provided ad script hosts are explicitly allowed. GitHub Pages does not apply custom response headers.
+The ad units are injected by `js/ads.js` only after advertising consent, so no inline `atOptions` scripts remain in the HTML. The site uses a restrictive Content Security Policy on hosts that support `_headers` or `.htaccess`. The live host is Wasmer static hosting (see `CNAME`); if that host does not apply custom response headers, terminate the site behind a CDN (e.g. Cloudflare) that adds the security headers defined in `.htaccess`/`_headers`.
 
 ## Testing
 

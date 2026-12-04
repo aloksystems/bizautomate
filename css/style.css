@@ -56,9 +56,13 @@ body {
 
 .brand-name { letter-spacing: -0.02em; }
 
-.main-nav { display: flex; gap: 20px; }
+.main-nav { display: flex; gap: 8px; }
 
 .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
   text-decoration: none;
   color: var(--muted);
   font-weight: 600;
@@ -145,7 +149,7 @@ body {
 
 .ad-slot--banner {
   max-width: 100%;
-  min-height: 50px;
+  min-height: 60px;
 }
 
 .ad-slot--box {
@@ -155,11 +159,19 @@ body {
 
 .ad-slot--vertical {
   max-width: 160px;
+  min-height: 300px;
+}
+
+.ad-slot--native {
+  min-height: 200px;
 }
 
 .ad-slot iframe {
   max-width: 100%;
 }
+
+/* Hide empty ad slots until advertising consent is given */
+body.ads-pending .ad-slot { display: none; }
 
 .sponsored-link {
   max-width: 1000px;
@@ -306,7 +318,13 @@ body {
 
 .footer-links { margin-top: 8px; }
 
-.footer-links a { color: var(--accent); text-decoration: none; }
+.footer-links a {
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 .footer-links a:hover { text-decoration: underline; }
 
