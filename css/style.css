@@ -1,0 +1,259 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f9fafb;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #7c3aed;
+  --accent-dark: #5b21b6;
+  --border: #e5e7eb;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.brand-mark { font-size: 1.4rem; }
+
+.brand-name { letter-spacing: -0.02em; }
+
+.main-nav { display: flex; gap: 20px; }
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s;
+}
+
+.main-nav a:hover, .main-nav a.active { color: var(--accent); }
+
+/* Hero */
+.hero {
+  padding: 64px 0 40px;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+
+.accent { color: var(--accent); }
+
+.sub {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 55ch;
+}
+
+.hero-actions { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+.btn-primary:hover { background: var(--accent-dark); }
+
+.btn-ghost { border-color: var(--border); color: var(--text); background: #fff; }
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Sections */
+.section { padding: 48px 0; }
+
+.section h2 { font-size: 1.7rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+
+.section-sub { color: var(--muted); margin-bottom: 24px; }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+.card-icon { font-size: 1.8rem; }
+
+.card h3 { margin-top: 12px; font-size: 1.1rem; }
+
+.card p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+
+/* Post list */
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.post-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.post-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+.post-card .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: #f5f3ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.post-card h3 { margin-top: 12px; font-size: 1.15rem; line-height: 1.35; }
+
+.post-card p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+
+/* Newsletter */
+.newsletter { background: var(--surface); border-top: 1px solid var(--border); }
+
+.newsletter-form { display: flex; gap: 12px; margin-top: 20px; max-width: 460px; flex-wrap: wrap; }
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  outline: none;
+  font-family: inherit;
+}
+
+.newsletter-form input:focus { border-color: var(--accent); }
+
+.form-status { margin-top: 12px; font-weight: 600; min-height: 1.4em; }
+
+.form-status.success { color: #16a34a; }
+.form-status.error { color: #dc2626; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Article page */
+.article { padding: 48px 0 64px; }
+
+.article .breadcrumb { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+.article .breadcrumb a { color: var(--accent); text-decoration: none; }
+
+.article h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; }
+
+.article .meta { color: var(--muted); margin-top: 12px; font-size: 0.9rem; }
+
+.article .content { margin-top: 28px; font-size: 1.05rem; }
+
+.article .content h2 { font-size: 1.35rem; margin: 28px 0 12px; }
+
+.article .content h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+
+.article .content p { margin: 12px 0; }
+
+.article .content ul, .article .content ol { margin: 12px 0 12px 24px; }
+
+.article .content blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 16px;
+  margin: 20px 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--muted);
+}
+
+.article .content code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hero { padding: 44px 0 28px; }
+  .section { padding: 36px 0; }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 0.88rem; }
+}
