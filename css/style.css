@@ -170,8 +170,7 @@ body {
   max-width: 100%;
 }
 
-/* Hide empty ad slots until advertising consent is given */
-body.ads-pending .ad-slot { display: none; }
+/* (Advertising always shows; no hiding logic needed.) */
 
 .sponsored-link {
   max-width: 1000px;

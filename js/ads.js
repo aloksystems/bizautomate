@@ -75,16 +75,6 @@
     });
   }
 
-  function init() {
-    if (window.Consent && window.Consent.has("ads")) {
-      run();
-    } else if (window.Consent) {
-      window.Consent.on(function () {
-        if (window.Consent.has("ads")) run();
-      });
-    }
-    // No consent manager present: default to not running ads (safe default).
-  }
-
-  init();
+  // Ads always load, regardless of consent (site owner decision).
+  run();
 })();

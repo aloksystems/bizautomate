@@ -30,14 +30,9 @@
     listeners.forEach(function (fn) { try { fn(); } catch (e) { /* ignore */ } });
   }
 
-  // Hide empty ad slots until advertising consent is granted, so visitors
-  // don't see blank labeled boxes.
-  function syncAdsPendingClass() {
-    var c = read();
-    var pending = !c || !c.ads;
-    document.body.classList.toggle("ads-pending", pending);
-  }
-  syncAdsPendingClass();
+  // (Advertising is no longer consent-gated; the consent banner manages
+  //  optional analytics/cookie preferences only. Any project src the
+  //  'ads-pending' class for other purposes can still use it.)
 
   // ---- UI building ----
   var bannerEl = null;
@@ -73,8 +68,8 @@
     document.head.appendChild(style);
   }
 
-  function acceptAll() { persist({ necessary: true, analytics: true, ads: true }); teardown(); syncAdsPendingClass(); broadcast(); }
-  function rejectAll() { persist({ necessary: true, analytics: false, ads: false }); teardown(); syncAdsPendingClass(); broadcast(); }
+  function acceptAll() { persist({ necessary: true, analytics: true, ads: true }); teardown(); broadcast(); }
+  function rejectAll() { persist({ necessary: true, analytics: false, ads: false }); teardown(); broadcast(); }
 
   function showPanel() {
     if (panelEl) return;
@@ -106,7 +101,6 @@
     panelEl.querySelector("#cp-save").addEventListener("click", function () {
       persist({ necessary: true, analytics: analyticsInput.checked, ads: adsInput.checked });
       teardown();
-      syncAdsPendingClass();
       broadcast();
     });
 
@@ -124,7 +118,7 @@
     bannerEl.className = "consent-banner";
     bannerEl.innerHTML =
       '<div class="cb-inner">' +
-      "<p>We use cookies and third-party services to show ads and improve the site. " +
+      "<p>This site displays advertising. We also offer optional analytics; manage your cookie and analytics preferences here. " +
       'See our <a href="privacy.html">Privacy Policy</a>.</p>' +
       '<button type="button" class="cb-btn cb-btn-subtle" id="cb-manage">Manage</button>' +
       '<button type="button" class="cb-btn cb-btn-ghost" id="cb-reject">Reject</button>' +
