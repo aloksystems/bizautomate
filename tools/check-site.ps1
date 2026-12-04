@@ -10,7 +10,7 @@ $required = @(
   "index.html", "about.html", "privacy.html", "404.html",
   "robots.txt", "sitemap.xml", "security.txt",
   ".htaccess", "_headers",
-  "css/style.css", "js/main.js", "js/config.js", "assets/favicon.svg"
+  "css/style.css", "js/main.js", "js/config.js", "js/ads.js", "assets/favicon.svg"
 )
 foreach ($f in $required) {
   if (-not (Test-Path (Join-Path $root $f))) {
@@ -64,6 +64,35 @@ foreach ($f in @(".htaccess","_headers")) {
   }
   if ($content -match 'script-src[^;]*unsafe-inline') {
     $failures.Add("UNSAFE inline script allowed in $f")
+  }
+}
+
+# 6. Ad unit presence and page-wide loader references
+# Popunder + Social Bar live in js/ads.js; display units live in HTML.
+$adCode = Get-Content (Join-Path $root "index.html") -Raw
+$adCode += (Get-ChildItem (Join-Path $root "posts") -Filter *.html | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
+$adCode += Get-Content (Join-Path $root "js\ads.js") -Raw
+$adUnits = @(
+  "5f19f3f76814206508a66e630d26488d",
+  "8dc0445730b2566d865f94a6fad9fc99",
+  "5913d5262d78db6d872510ee6790d220",
+  "b1dc77d6963aac5fd8692a72ac69adb5",
+  "81d21ed8d28034cea57d79d77a6c234c",
+  "40ffe38215a09bc3c17e98bed142bdc1",
+  "03d9d34ede65d1830d2ece5dd24a6421",
+  "c73bce205f5fecbe9451a5e2cdf451c3",
+  "7a408507f6aa2066ce6a92977781c054",
+  "9856521bd7f951b66948e89dabb4ba4e"
+)
+foreach ($unit in $adUnits) {
+  if ($adCode -notmatch [regex]::Escape($unit)) {
+    $failures.Add("MISSING Adsterra unit: $unit")
+  }
+}
+foreach ($file in @("index.html") + (Get-ChildItem (Join-Path $root "posts") -Filter *.html | ForEach-Object { "posts\" + $_.Name })) {
+  $content = Get-Content (Join-Path $root $file) -Raw
+  if ($content -notmatch 'js/ads\.js|../js/ads\.js') {
+    $failures.Add("MISSING site-wide ad loader reference: $file")
   }
 }
 

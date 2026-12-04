@@ -125,6 +125,61 @@ body {
 
 .section-sub { color: var(--muted); margin-bottom: 24px; }
 
+/* Ad placements */
+.ad-slot {
+  width: 100%;
+  margin: 28px auto;
+  text-align: center;
+  overflow: hidden;
+}
+
+.ad-slot-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ad-slot--banner {
+  max-width: 100%;
+  min-height: 50px;
+}
+
+.ad-slot--box {
+  max-width: 300px;
+  min-height: 250px;
+}
+
+.ad-slot--vertical {
+  max-width: 160px;
+}
+
+.ad-slot iframe {
+  max-width: 100%;
+}
+
+.sponsored-link {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.sponsored-link p { color: var(--muted); }
+
+.sponsored-link a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
 /* Cards */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
 
@@ -262,4 +317,5 @@ body {
   .section { padding: 36px 0; }
   .main-nav { gap: 12px; }
   .main-nav a { font-size: 0.88rem; }
+  .ad-slot iframe { max-width: 100%; }
 }

@@ -11,7 +11,8 @@ Live: **https://aloksystems.github.io/bizautomate/**
 - **5 real guides** with pricing verified from official vendor pages (ChatGPT, MailerLite, Brevo, Calendly, Chatwoot, Zoho Invoice).
 - **SEO-ready** — semantic HTML, canonical URLs, Open Graph, Twitter cards, structured data, `sitemap.xml`, `robots.txt`.
 - **Security hardened** — security headers for Apache (`.htaccess`) and Netlify (`_headers`), `security.txt`, a 404 page, honest client-side newsletter validation (never fakes success).
-- **Privacy** — dedicated privacy policy; no tracking cookies by default.
+- **Privacy** — dedicated privacy policy covering third-party ad tracking technologies.
+- **Advertising** — Adsterra Popunder and Social Bar on the homepage and article pages; native and display placements are clearly labeled; Smartlink is a labeled sponsored link.
 
 ## Project structure
 
@@ -32,6 +33,7 @@ Live: **https://aloksystems.github.io/bizautomate/**
 │   └── style.css
 ├── js/
 │   ├── config.js           # Site config (base URL, newsletter, analytics)
+│   ├── ads.js              # Loads Adsterra Popunder and Social Bar scripts
 │   └── main.js             # Post list render + newsletter handling
 └── posts/
     ├── ai-tools-2026.html
@@ -84,6 +86,12 @@ Edit `js/config.js`:
 | `analytics.ga4Id` | Your Google Analytics 4 Measurement ID to enable GA. |
 
 > The newsletter form never reports a false success. Until you set a real endpoint, it validates the email and shows a clear "not connected" message.
+
+## Advertising
+
+Adsterra ad units are placed on the homepage and selected guides. Popunder and Social Bar scripts load on the homepage and article pages. Ads are marked as advertising or sponsored links; third-party ad providers may use cookies or similar technologies (see `privacy.html`).
+
+The site uses a restrictive Content Security Policy on hosts that support `_headers` or `.htaccess`. Inline banner configuration scripts are allowlisted by their SHA-256 hashes, while the provided ad script hosts are explicitly allowed. GitHub Pages does not apply custom response headers.
 
 ## Testing
 
