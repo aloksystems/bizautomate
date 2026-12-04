@@ -164,20 +164,57 @@ body {
 .sponsored-link {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 18px 20px;
-  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--surface) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  text-align: center;
+  box-shadow: var(--shadow);
 }
 
-.sponsored-link p { color: var(--muted); }
+.sponsored-visual {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
 
-.sponsored-link a {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--accent);
+.sponsored-body { flex: 1 1 auto; min-width: 0; }
+
+.sponsored-body p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.sponsored-cta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
   font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.sponsored-cta:hover { background: var(--accent-dark); }
+.sponsored-cta:active { transform: translateY(1px); }
+
+@media (max-width: 640px) {
+  .sponsored-link { flex-wrap: wrap; text-align: center; }
+  .sponsored-visual { margin: 0 auto; }
+  .sponsored-body { flex-basis: 100%; }
+  .sponsored-cta { margin: 0 auto; }
 }
 
 /* Cards */
