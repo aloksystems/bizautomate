@@ -170,6 +170,32 @@ body {
   max-width: 100%;
 }
 
+/* Sticky side ad rails — fill the empty left/right margins on wide screens.
+   Each rail holds a cluster of vertical ads so every page is ad-wrapped. */
+.ad-side {
+  position: fixed;
+  top: 84px;
+  width: 160px;
+  z-index: 40;
+}
+
+.ad-side--left { left: max(12px, calc((100vw - 1040px) / 2 - 176px)); }
+.ad-side--right { right: max(12px, calc((100vw - 1040px) / 2 - 176px)); }
+
+.ad-side__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.ad-side .ad-slot { margin: 0; }
+
+@media (max-width: 1399px) {
+  .ad-side { display: none; }
+}
+
 /* (Advertising always shows; no hiding logic needed.) */
 
 .sponsored-link {
@@ -366,10 +392,28 @@ body {
 }
 
 /* Responsive */
+/* Prevent third-party injected footer/social widgets from forcing horizontal scroll. */
+body > iframe {
+  max-width: 100% !important;
+}
+
 @media (max-width: 640px) {
   .hero { padding: 44px 0 28px; }
   .section { padding: 36px 0; }
-  .main-nav { gap: 12px; }
-  .main-nav a { font-size: 0.88rem; }
+  .main-nav { gap: 10px; }
+  .main-nav a { font-size: 0.86rem; padding: 0 8px; }
   .ad-slot iframe { max-width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    justify-content: center;
+    gap: 4px 12px;
+    padding: 10px 0;
+  }
+  .brand-name { font-size: 1.02rem; }
+  .main-nav { gap: 4px; }
+  .main-nav a { font-size: 0.82rem; min-height: 38px; padding: 0 7px; }
 }

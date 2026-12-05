@@ -1,11 +1,4 @@
-/*
- * BizAutomate ad loader (consent-gated).
- *
- * Adsterra scripts (Popunder, Social Bar, display units) are only injected
- * after the user grants advertising consent via the consent banner.
- * Nothing runs before consent.
- */
-(function () {
+﻿(function () {
   "use strict";
 
   // Global page-level ad scripts (Popunder + Social Bar).
@@ -22,7 +15,9 @@
     }
   };
 
-  // Display units injected as atOptions + loader script.
+  // Display units injected as atOptions + loader script. Each unit is loaded
+  // synchronously so it captures its own atOptions (required when multiple
+  // display units appear on the same page).
   var DISPLAY_UNITS = {
     "468x60":  { key: "81d21ed8d28034cea57d79d77a6c234c", width: 468, height: 60 },
     "300x250": { key: "40ffe38215a09bc3c17e98bed142bdc1", width: 300, height: 250 },
@@ -34,11 +29,27 @@
 
   var injected = false;
 
-  function appendScript(src) {
+  function makeEl(tag, className) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  }
+
+  function makeSlot(name) {
+    var slot = makeEl("div", "ad-slot");
+    slot.setAttribute("data-ad", name);
+    slot.setAttribute("aria-label", "Advertisement");
+    var label = makeEl("span", "ad-slot-label");
+    label.textContent = "Advertisement";
+    slot.appendChild(label);
+    return slot;
+  }
+
+  function appendScript(src, sync) {
     var s = document.createElement("script");
     s.src = src;
-    s.async = true;
     s.setAttribute("data-cfasync", "false");
+    if (!sync) s.async = true;
     document.body.appendChild(s);
   }
 
@@ -52,7 +63,68 @@
       width: cfg.width,
       params: {}
     };
-    appendScript("https://bicea.org/22/" + cfg.key);
+    // Synchronous load: executes immediately and captures the atOptions above.
+    appendScript("https://bicea.org/22/" + cfg.key, true);
+  }
+
+  // Fill the empty left/right margins with a cluster of sticky vertical ads on
+  // wide screens so every page is surrounded by advertising.
+  function injectSideRails() {
+    if (window.innerWidth < 1400) return;
+    ["left", "right"].forEach(function (side) {
+      var rail = makeEl("div", "ad-side ad-side--" + side);
+      var inner = makeEl("div", "ad-side__inner");
+      [makeSlot("160x600"), makeSlot("160x300")].forEach(function (slot) {
+        inner.appendChild(slot);
+      });
+      rail.appendChild(inner);
+      document.body.appendChild(rail);
+
+      var slots = rail.querySelectorAll("[data-ad]");
+      Array.prototype.forEach.call(slots, function (slotEl) {
+        injectDisplayUnit(slotEl.getAttribute("data-ad"));
+      });
+    });
+  }
+
+  // Static/informational articles with no ad slot get an inline box ad so they
+  // are never ad-free on any device.
+  function injectContentAd() {
+    var contents = document.querySelectorAll(".article .content");
+    Array.prototype.forEach.call(contents, function (node) {
+      if (node.querySelector(".ad-slot")) return;
+      var slot = makeSlot("300x250");
+      node.insertBefore(slot, node.firstChild);
+      injectDisplayUnit("300x250");
+    });
+  }
+
+  // Adsterra global scripts append floating widgets directly to <body> after
+  // the footer, so they render below it. Relocate any in-flow widget so it
+  // sits just above the footer instead.
+  function keepAdsAboveFooter() {
+    var footer = document.querySelector(".site-footer");
+    if (!footer || footer.parentNode !== document.body) return;
+
+    function relocate() {
+      var children = Array.prototype.slice.call(document.body.children);
+      for (var i = 0; i < children.length; i++) {
+        var el = children[i];
+        if (el === footer || el.parentNode !== document.body) continue;
+        var style = window.getComputedStyle(el);
+        if (style.position === "fixed" || style.position === "sticky") continue;
+        var r = el.getBoundingClientRect();
+        var fr = footer.getBoundingClientRect();
+        if (r.height > 0 && r.top >= fr.bottom) {
+          footer.parentNode.insertBefore(el, footer);
+        }
+      }
+    }
+
+    relocate();
+
+    var observer = new MutationObserver(function () { relocate(); });
+    observer.observe(document.body, { childList: true });
   }
 
   function run() {
@@ -73,6 +145,10 @@
       var cfg = DISPLAY_UNITS[name];
       if (cfg) injectDisplayUnit(name);
     });
+
+    injectContentAd();
+    injectSideRails();
+    keepAdsAboveFooter();
   }
 
   // Ads always load, regardless of consent (site owner decision).
