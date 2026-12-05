@@ -117,6 +117,11 @@
         var fr = footer.getBoundingClientRect();
         if (r.height > 0 && r.top >= fr.bottom) {
           footer.parentNode.insertBefore(el, footer);
+          // Center the relocated ad widget and give it breathing room.
+          el.style.display = "block";
+          el.style.marginLeft = "auto";
+          el.style.marginRight = "auto";
+          el.style.marginTop = "20px";
         }
       }
     }
