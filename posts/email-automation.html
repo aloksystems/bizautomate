@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,11 +7,20 @@
   <meta name="description" content="Step-by-step guide to automate email marketing for your small business." />
   <title>How to Automate Email Marketing | BizAutomate</title>
   <link rel="stylesheet" href="../css/style.css" />
+  <meta name="theme-color" content="#6d28d9" />
 
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Automate Email Marketing | BizAutomate" />
+  <meta property="og:description" content="A practical step-by-step guide to automating every manually sent email." />
   <meta property="og:image" content="https://staticfile-25f15.wasmer.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://staticfile-25f15.wasmer.app/assets/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -26,70 +35,118 @@
   </script>
 </head>
 <body>
+  <div class="reading-progress" id="reading-progress"></div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../index.html" class="brand"><span class="brand-mark">⚡</span><span class="brand-name">BizAutomate</span></a>
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">⚡</span><span class="brand-name">BizAutomate</span>
+      </a>
       <nav class="main-nav" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../index.html#guides" class="active">Guides</a>
-        <a href="../index.html#newsletter">Newsletter</a>
+        <a href="../index.html#newsletter" class="nav-cta">Newsletter</a>
       </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
   <main>
     <article class="article">
       <div class="container">
-        <div class="breadcrumb"><a href="../index.html">Home</a> / Tutorial</div>
-        <h1>How to Automate Email Marketing: Step-by-Step</h1>
-        <p class="meta">Tutorial · 6 min read</p>
+        <div class="article-wrap">
+          <aside class="toc" aria-label="Table of contents">
+            <h4>On this page</h4>
+            <ul></ul>
+          </aside>
+          <div>
+            <div class="breadcrumb"><a href="../index.html">Home</a> <span>→</span> <span>Tutorial</span></div>
+            <h1>How to Automate Email Marketing: Step-by-Step</h1>
+            <div class="article-meta">
+              <span class="who"><span class="avatar">B</span> BizAutomate</span>
+              <span>·</span>
+              <span>Tutorial · 6 min read</span>
+            </div>
 
-        <div class="content">
-          <p>Email automation means <em>pre-written emails</em> that are sent automatically based on a user's actions. It saves you time and increases customer engagement.</p>
+            <div class="content prose">
+              <p>Email automation means <em>pre-written emails</em> that are sent automatically based on a user's actions. It saves you time and increases customer engagement.</p>
 
-          <h2>Step 1: Choose an email tool</h2>
-          <p>Start with <strong>MailerLite</strong> (free plan: 250 subscribers, 2,500 emails/month) or <strong>Brevo</strong> (free forever plan for solopreneurs; Starter from about US$9/month, 5,000 emails/month). Both have drag-and-drop editors and forms.</p>
+              <h2>Step 1: Choose an email tool</h2>
+              <p>Start with <strong>MailerLite</strong> (free plan: 250 subscribers, 2,500 emails/month) or <strong>Brevo</strong> (free forever plan for solopreneurs; Starter from about US$9/month, 5,000 emails/month). Both have drag-and-drop editors and forms.</p>
 
-          <h2>Step 2: Build your list</h2>
-          <p>Offer a lead magnet (free guide, checklist, or discount). Place a signup form on your website.</p>
+              <h2>Step 2: Build your list</h2>
+              <p>Offer a lead magnet (free guide, checklist, or discount). Place a signup form on your website.</p>
 
-          <h2>Step 3: Write a welcome sequence</h2>
-          <p>First email: thank you + what to expect. Second email: your best resource or share. Third email: a soft offer. A 3–5 email sequence is enough.</p>
+              <h2>Step 3: Write a welcome sequence</h2>
+              <p>First email: thank you + what to expect. Second email: your best resource or share. Third email: a soft offer. A 3–5 email sequence is enough.</p>
 
-          <div class="ad-slot ad-slot--vertical" data-ad="160x300" aria-label="Advertisement">
-            <span class="ad-slot-label">Advertisement</span>
+              <div class="ad-slot ad-slot--box" data-ad="300x250" aria-label="Advertisement">
+                <span class="ad-slot-label">Advertisement</span>
+              </div>
+
+              <h2>Step 4: Set up automation rules</h2>
+              <ul>
+                <li><strong>Trigger:</strong> a new subscriber joins.</li>
+                <li><strong>Condition:</strong> (optional) clicked on a specific page.</li>
+                <li><strong>Action:</strong> start the email sequence.</li>
+              </ul>
+
+              <h2>Step 5: Test and measure</h2>
+              <p>Check your open rate and click rate. A/B test your subject lines (Brevo's Standard plan includes built-in A/B testing and AI send-time optimization). Improve after 2–4 weeks.</p>
+
+              <blockquote>Golden rule: always provide value first, offer later. Spammy emails kill your list. Verify current pricing on the vendor's official site before committing.</blockquote>
+            </div>
+
+            <section class="related">
+              <h3>Keep reading</h3>
+              <div class="related-grid" id="related"></div>
+            </section>
           </div>
-
-          <h2>Step 4: Set up automation rules</h2>
-          <ul>
-            <li><strong>Trigger:</strong> a new subscriber joins.</li>
-            <li><strong>Condition:</strong> (optional) clicked on a specific page.</li>
-            <li><strong>Action:</strong> start the email sequence.</li>
-          </ul>
-
-          <h2>Step 5: Test and measure</h2>
-          <p>Check your open rate and click rate. A/B test your subject lines (Brevo's Standard plan includes built-in A/B testing and AI send-time optimization). Improve after 2–4 weeks.</p>
-
-          <blockquote>Golden rule: always provide value first, offer later. Spammy emails kill your list. Verify current pricing on the vendor's official site before committing.</blockquote>
         </div>
       </div>
     </article>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 BizAutomate. AI tools guides for small business.</p>
-      <p class="footer-links">
-        <a href="../about.html">About</a> ·
-        <a href="../privacy.html">Privacy</a> ·
-        <a href="../terms.html">Terms</a> ·
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand"><span class="brand-mark">⚡</span><span class="brand-name">BizAutomate</span></a>
+        <p>Practical AI &amp; software guides for small businesses in India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../about.html">About</a>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../index.html#newsletter">Newsletter</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
         <a href="https://github.com/aloksystems/bizautomate">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> BizAutomate. All rights reserved.</p>
+      <p class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
       </p>
     </div>
   </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
   <script src="../js/config.js"></script>
   <script src="../js/consent.js"></script>
   <script src="../js/analytics.js"></script>
+  <script src="../js/main.js"></script>
   <script src="../js/ads.js"></script>
 </body>
 </html>

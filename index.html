@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="AI tools and software guides for small businesses in India. Automate, save time and money." />
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#6d28d9" />
   <link rel="canonical" href="https://staticfile-25f15.wasmer.app/" />
 
   <!-- Open Graph -->
@@ -13,14 +13,22 @@
   <meta property="og:description" content="Practical AI and software guides for small businesses in India. Save time and money." />
   <meta property="og:url" content="https://aloksystems.github.io/bizautomate/" />
   <meta property="og:site_name" content="BizAutomate" />
+  <meta property="og:image" content="https://staticfile-25f15.wasmer.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="BizAutomate — AI Tools for Small Business" />
   <meta name="twitter:description" content="Practical AI and software guides for small businesses in India." />
+  <meta name="twitter:image" content="https://staticfile-25f15.wasmer.app/assets/og-image.png" />
 
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -32,13 +40,11 @@
     "description": "Practical AI and software guides for small businesses in India."
   }
   </script>
-
-  <meta property="og:image" content="https://staticfile-25f15.wasmer.app/assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:image" content="https://staticfile-25f15.wasmer.app/assets/og-image.png" />
 </head>
 <body>
+  <!-- Reading progress -->
+  <div class="reading-progress" id="reading-progress"></div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
@@ -48,8 +54,12 @@
       <nav class="main-nav" aria-label="Main">
         <a href="index.html" class="active">Home</a>
         <a href="#guides">Guides</a>
-        <a href="#newsletter">Newsletter</a>
+        <a href="#how">How it works</a>
+        <a href="#newsletter" class="nav-cta">Newsletter</a>
       </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -57,38 +67,50 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
+        <span class="badge">🇮🇳 Built for Indian small businesses</span>
         <h1>Automate your <span class="accent">small business</span> with AI tools</h1>
-        <p class="sub">
+        <p class="lead">
           Practical guides, tool comparisons, and step-by-step tutorials.
           Save time and money, and scale with confidence.
         </p>
         <div class="hero-actions">
-          <a href="#guides" class="btn btn-primary">Browse guides</a>
-          <a href="#newsletter" class="btn btn-ghost">Free newsletter</a>
+          <a href="#guides" class="btn btn-primary btn-lg">Browse guides</a>
+          <a href="#newsletter" class="btn btn-ghost btn-lg">Free newsletter</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat reveal"><strong>5+</strong><span>Practical guides</span></div>
+          <div class="stat reveal"><strong>₹0</strong><span>Starting budget</span></div>
+          <div class="stat reveal"><strong>24/7</strong><span>Automation</span></div>
         </div>
       </div>
     </section>
 
     <!-- Why section -->
-    <section class="section why">
+    <section class="section why" id="why">
       <div class="container">
-        <div class="card-grid">
-          <article class="card">
+        <div class="section-head center">
+          <span class="badge badge--neutral section-eyebrow">Why BizAutomate</span>
+          <h2>Grow without the busywork</h2>
+          <p>We find the tools that actually save you time — and keep it budget-friendly.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal">
             <div class="card-icon">⚙️</div>
             <h3>Automation focused</h3>
             <p>Learn how to automate email, customer support, invoicing — and more.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">💸</div>
             <h3>Budget friendly</h3>
             <p>Start with free and low-cost tools. You don't need a big budget — just smart tools.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon">🇮🇳</div>
             <h3>India-first</h3>
             <p>Real use-cases, pricing, and examples for Indian small businesses. Mobile-first and fast loading.</p>
           </article>
         </div>
+
         <div class="ad-slot ad-slot--native" data-ad="native" aria-label="Advertisement">
           <span class="ad-slot-label">Advertisement</span>
           <div id="container-8dc0445730b2566d865f94a6fad9fc99"></div>
@@ -99,8 +121,11 @@
     <!-- Guides -->
     <section class="section guides" id="guides">
       <div class="container">
-        <h2>Popular guides</h2>
-        <p class="section-sub">Hand-picked articles to help you get started.</p>
+        <div class="section-head center">
+          <span class="badge badge--neutral section-eyebrow">Library</span>
+          <h2>Popular guides</h2>
+          <p>Hand-picked articles to help you get started.</p>
+        </div>
         <div class="post-list" id="post-list">
           <!-- rendered by JS -->
         </div>
@@ -110,55 +135,80 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Sponsored">
+    <!-- How it works -->
+    <section class="section" id="how">
       <div class="container">
-        <div class="sponsored-link">
-          <div class="sponsored-visual" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="44" height="44" focusable="false">
-              <circle cx="24" cy="24" r="22" fill="#f5f3ff"/>
-              <path d="M15 18h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"
-                    fill="#7c3aed" opacity="0.9"/>
-              <path d="M18 14l6 6 6-6" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="24" cy="24" r="4" fill="#fff"/>
-            </svg>
+        <div class="section-head center">
+          <span class="badge badge--neutral section-eyebrow">Method</span>
+          <h2>How it works</h2>
+          <p>Our simple process to help you automate what matters.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <h3>Pick your biggest time-waster</h3>
+            <p>Email? Billing? Support? Identify the task eating your day.</p>
           </div>
-          <div class="sponsored-body">
-            <span class="ad-slot-label">Sponsored</span>
-            <p>Explore this advertiser's hand-picked offers — tools, deals, and services matched to your interests.</p>
+          <div class="step reveal">
+            <h3>Choose the right tool</h3>
+            <p>We compare free and low-cost options so you pick with confidence.</p>
           </div>
-          <a class="sponsored-cta" href="https://arwf.org/4/b1dc77d6963aac5fd8692a72ac69adb5"
-             target="_blank" rel="sponsored nofollow noopener noreferrer">
-            View offer →
-          </a>
+          <div class="step reveal">
+            <h3>Automate and measure</h3>
+            <p>Follow step-by-step tutorials, then track the time you save.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Newsletter -->
-    <section class="section newsletter" id="newsletter">
+    <section class="section" id="newsletter">
       <div class="container">
-        <h2>Free newsletter</h2>
-        <p>One actionable tip every week. No spam. Unsubscribe anytime.</p>
-        <form id="newsletter-form" class="newsletter-form">
-          <input type="email" id="email" placeholder="you@email.com" required autocomplete="email" />
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
-        <p id="form-status" class="form-status" role="status"></p>
+        <div class="newsletter reveal">
+          <h2>Free newsletter</h2>
+          <p>One actionable tip every week. No spam. Unsubscribe anytime.</p>
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" id="email" placeholder="you@email.com" required autocomplete="email" />
+            <button type="submit" class="btn">Subscribe</button>
+          </form>
+          <p id="form-status" class="form-status" role="status"></p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 BizAutomate. AI tools guides for small business.</p>
-      <p class="footer-links">
-        <a href="about.html">About</a> ·
-        <a href="privacy.html">Privacy</a> ·
-        <a href="terms.html">Terms</a> ·
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark">⚡</span><span class="brand-name">BizAutomate</span></a>
+        <p>Practical AI &amp; software guides for small businesses in India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="about.html">About</a>
+        <a href="#guides">Guides</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
         <a href="https://github.com/aloksystems/bizautomate">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> BizAutomate. All rights reserved.</p>
+      <p class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
       </p>
     </div>
   </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
 
   <script src="js/config.js"></script>
   <script src="js/consent.js"></script>
